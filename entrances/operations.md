@@ -14,7 +14,7 @@ meta:
   - "og:image": "https://teob.cc/method/og.png"
   - "og:image:width": "2400"
   - "og:image:height": "1260"
-  - "og:image:alt": "The end of [human-coded] backend — the Outside-In Method: harmoniously melting AI, product and engineering together into a holistic, disciplined method. Below, the three-part contract: the business supplies the operating envelope, both sign the tolerances, engineering owns the graph."
+  - "og:image:alt": "The end of [human-coded] backend — the Outside-In Method: a system design method shared by AI, product and engineering. Below, the three-part contract: the business supplies the operating envelope, both sign the tolerances, engineering owns the graph."
   - "twitter:card": "summary_large_image"
   - "twitter:title": "Whose phone rings, and for which promise"
   - "twitter:description": "For whoever runs the system: the degradation ladder as a metric, what pages and what does not, rehearsal dates as a deliverable, and one table read from the pager's side."
@@ -22,7 +22,7 @@ meta:
 ---
 
 ::: toc
-[← The Outside-In Method](index.html) · 01 [The page](#page) · 02 [The ladder](#ladder) · 03 [What wakes you](#wakes) · 04 [One table](#table) · 05 [Changing it](#change) · 06 [At the review](#review)
+[← The Outside-In Method](index.html) · 01 [The page](#page) · 02 [The ladder](#ladder) · 03 [What wakes you](#wakes) · 04 [An example](#table) · 05 [Changing it](#change) · 06 [At the review](#review)
 :::
 
 ::: mod {#page tab="01 · THE PAGE"}
@@ -67,7 +67,7 @@ There are six client-visible outcomes, in rising severity: correct but slower ·
 :::
 
 - **Every rung is reachable on purpose** — a flag, a breaker, a shed rule — and testable. A ladder that has never been exercised is fiction; rehearse it deliberately rather than discovering it during an incident.
-- **Every degraded response carries a marker** — a partial flag, an as-of timestamp, a degraded header. Silent degradation is the dangerous kind: a partial export looks exactly like a complete one.
+- **Every degraded response carries a marker** — a partial flag, an as-of timestamp, a degraded header. Silent degradation is the dangerous kind.
 - **The kill switches are the ladder's actuators.** A rung nobody can step onto during an incident was a document, not a mechanism.
 - **The shed order is decided in advance**, by whoever owns the revenue. Deciding it in advance is a design act; deciding it at three in the morning is an incident.
 - **The mechanics exist to implement the ladder.** If a timeout, breaker or fallback cannot be traced to a rung a client tolerates or an invariant that must hold, it is decoration — and it will be tuned by superstition for the rest of the system's life.
@@ -100,8 +100,8 @@ Where the ladder is shallow, so is the instrumentation. A class with one accepta
 :::
 :::
 
-::: mod {#table tab="04 · ONE TABLE"}
-## The ticket-booking case, read from the pager's side
+::: mod {#table tab="04 · EXAMPLE"}
+## An example: ticket booking, from the pager's side
 
 ::: lede
 The method's worked example, first pass. It is a constructed case — the figures illustrate decisions and are not production measurements.
@@ -154,7 +154,7 @@ A system that cannot be changed safely was not finished; it was abandoned in a w
 {style="margin-left:20px"}
 
 ::: concede
-**Uniformity is the tell.** An operations plan that treats every client class alike has read neither of its inputs — it has bought the same insurance for the ledger and the recommendations carousel.
+**Uniformity is the tell.** An operations plan that treats every client class alike has read neither of its inputs.
 :::
 
 ### Where to go next {style="margin-top:18px"}

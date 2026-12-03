@@ -16,7 +16,7 @@ meta:
   - "og:image": "https://teob.cc/method/og.png"
   - "og:image:width": "2400"
   - "og:image:height": "1260"
-  - "og:image:alt": "The end of [human-coded] backend — the Outside-In Method: harmoniously melting AI, product and engineering together into a holistic, disciplined method. Below, the three-part contract: the business supplies the operating envelope, both sign the tolerances, engineering owns the graph."
+  - "og:image:alt": "The end of [human-coded] backend — the Outside-In Method: a system design method shared by AI, product and engineering. Below, the three-part contract: the business supplies the operating envelope, both sign the tolerances, engineering owns the graph."
   - "twitter:card": "summary_large_image"
   - "twitter:title": "Ticket booking, derived and re-derived"
   - "twitter:description": "One system carried through all ten steps, run again when a failed promise makes the reservation protocol explicit — then stressed, twice, and amended once more."

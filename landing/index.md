@@ -2,17 +2,17 @@
 kind: "landing"
 html_title: "The Outside-In Method — TEOB, The End Of [human-coded] Backend"
 meta:
-  - "description": "The end of [human-coded] backend: AI, product and engineering melted together into a holistic, disciplined method. Four primitives, ten steps, and one rule checked in three directions."
+  - "description": "The end of [human-coded] backend: a system design method shared by AI, product and engineering. Four primitives, ten steps, and one rule checked in three directions."
   - "og:title": "The Outside-In Method — TEOB"
-  - "og:description": "The end of [human-coded] backend: AI, product and engineering melted together into a holistic, disciplined method."
+  - "og:description": "The end of [human-coded] backend: a system design method shared by AI, product and engineering."
   - "og:url": "https://teob.cc/method"
   - "og:image": "https://teob.cc/method/og.png"
   - "og:image:width": "2400"
   - "og:image:height": "1260"
-  - "og:image:alt": "The end of [human-coded] backend — the Outside-In Method: harmoniously melting AI, product and engineering together into a holistic, disciplined method. Below, the three-part contract: the business supplies the operating envelope, both sign the tolerances, engineering owns the graph."
+  - "og:image:alt": "The end of [human-coded] backend — the Outside-In Method: a system design method shared by AI, product and engineering. Below, the three-part contract: the business supplies the operating envelope, both sign the tolerances, engineering owns the graph."
   - "twitter:card": "summary_large_image"
   - "twitter:title": "The Outside-In Method — TEOB"
-  - "twitter:description": "The end of [human-coded] backend: AI, product and engineering melted together into a holistic, disciplined method."
+  - "twitter:description": "The end of [human-coded] backend: a system design method shared by AI, product and engineering."
   - "twitter:image": "https://teob.cc/method/og.png"
 icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0b0d'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='20' fill='%237fd8c4' text-anchor='middle'%3E%CE%BB%3C/text%3E%3C/svg%3E"
 ---
@@ -30,7 +30,7 @@ the outside-in method · free & open · content revision V4.14 · landing 2026-1
 # The end of [*[*human-coded*]*]{.hc} backend
 
 ::: h1sub
-Harmoniously melting AI, product and engineering together into a holistic, disciplined method.
+A system design method shared by AI, product and engineering.
 :::
 
 ::: lede
@@ -46,7 +46,7 @@ When an agent writes the code, the hard part is the description it builds from. 
 </a>
 <a class="card" href="worked-example.html">
 <h3>I design or review systems</h3>
-<p>Ticket booking through all ten steps, then run again and stress-tested.</p>
+<p>One design carried through all ten steps, then run again and stress-tested.</p>
 <span class="go">The worked example →</span>
 </a>
 <a class="card" href="for-operations.html">
@@ -100,21 +100,7 @@ The middle column is written in numbers and outcomes rather than in components, 
 :::
 
 ::: body
-Product commits to numbers, because the business depends on them. Engineering picks mechanisms, because something has to run at three in the morning. What is usually missing is a document where both sets of facts sit beside each other. “Postgres” is not a term the business side can evaluate. “A store that holds these entities, survives this failure, and is read this many times a second” is a term both sides can hold, and both can then judge whether Postgres satisfies it. That is why the model names no technology.
-:::
-
-::: two
-::: card {.q}
-### What only one half can weigh
-
-“We'll use a log for ingestion, a key-value store for reads, a cache in front, split into services.” Technologies appear before any number exists. Nobody on the funding side of the table can tell whether it is right, so nobody argues.
-:::
-
-::: card {.q}
-### What both halves can weigh
-
-“Partner clients burst [50×]{.num} nightly and tolerate minutes of staleness; end users need [p99 100 ms]{.num} and must see their own orders immediately. So: two client classes, two paths, one truth store, one derived view, and a queue that exists to absorb the burst — remove the burst and the queue goes with it.”
-:::
+Product commits to numbers, because the business depends on them. Engineering picks mechanisms, because something has to run. What is usually missing is a document where both sets of facts sit beside each other. A product name is not a term the business side can evaluate. A role with its constraints is a term both sides can hold, and both can then judge whether a given product satisfies it. That is why the model names no technology.
 :::
 :::
 :::
@@ -145,12 +131,12 @@ Every architecture is a graph of four kinds of node. Each component declares whi
 :::
 
 ::: prim
-**Store**<span>A <em>role</em> with constraints, never a product. Truth or derived, with a consistency class and a staleness bound. Postgres is one thing sufficient to play it today.</span>
+**Store**<span>A <em>role</em> with constraints, never a product. Truth or derived, with a consistency class and a staleness bound. A product is only one thing sufficient to play it today.</span>
 :::
 :::
 
 ::: body {style="margin-top:32px"}
-Three of those four are relabels of structured analysis, 1977 — and the method [says so on the page that introduces them](method.html#prim). The types apply to **roles, not products**: one Kafka is a producer channel, a store with a retention window, and one consumer channel per reader.
+Three of those four are relabels of structured analysis, 1977 — and the method [says so on the page that introduces them](method.html#prim). The types apply to **roles, not products**: one product can play several roles, each with its own properties and its own owner.
 :::
 
 ### The same attributes on both sides {style="margin-top:40px;font-size:17px"}
@@ -160,14 +146,14 @@ Three of those four are relabels of structured analysis, 1977 — and the method
 :::
 
 ::: tw
-| Attribute | What the business says | What the mechanism declares |
+| Attribute | Stated as a requirement | Declared by a mechanism |
 |---|---|---|
-| {.mono} freshness | “this screen may be **60 s** out of date” | a derived store with a **staleness bound** and a monitor on it |
-| {.mono} ordering | “never out of order **within one account**” | a channel whose **ordering key** is the account id |
-| {.mono} accuracy | “this count may drift **±2%**” | a processor with a stated **error bound** inside it |
-| {.mono} latency | “**99 in 100** under a fifth of a second” | a budget **sliced across the hops** that serve it |
-| {.mono} durability | “we lose **nothing** if a machine dies” | a store's **replication mode** and its data-loss window |
-| {.mono} invariant | “a campaign **never** spends past its daily budget, even at peak” | a budget held in **escrowed slices**: it may stop one slice short, never run over |
+| {.mono} freshness | how far out of date a view may be | a derived store with a **staleness bound** and a monitor on it |
+| {.mono} ordering | the key within which order must hold | a channel with that **ordering key** |
+| {.mono} accuracy | how wrong an answer may be | a processor with a stated **error bound** |
+| {.mono} latency | a percentile and a time, per operation | a budget **sliced across the hops** that serve it |
+| {.mono} durability | what may be lost when a machine dies | a store's **replication mode** and its data-loss window |
+| {.mono} invariant | a condition that must never be violated | an **enforcer** with a stated scope |
 
 {cols="26% 37%"}
 :::
@@ -274,15 +260,15 @@ The description that specified it is also the acceptance test — read forward, 
 <td><i class="st">01</i>Tolerances, one line each: latency per operation as a percentile, ordering scoped to a key.</td>
 <td><i class="st">04</i>Every edge answers its eight properties — sync or async, guarantee, ordering key, backpressure, TTL, schema, far side, departure — and inherits a slice of the caller's latency budget.</td>
 <td><i class="st">07</i>A failure spec per edge: what it does when the far side is gone. A guarantee that does not survive a partition reopens the data model.</td>
-<td>“Never out of order within one account” cites the channel whose ordering key is the account id.</td>
+<td>An ordering promise cites the channel whose ordering key is its scope.</td>
 <td class="v"><b>wsgrpc</b> — the transfer behind the door. In the hosting layout, the pull is a channel owing an ordering key.</td>
 </tr>
 <tr>
 <td class="p">Processor<small>derives, safe to run twice</small></td>
-<td><i class="st">01</i>Accuracy is a first-class tolerance: a rate limiter may drift ±20 %, a ledger not at all.</td>
+<td><i class="st">01</i>Accuracy is a first-class tolerance: how wrong an answer may be before it stops being one.</td>
 <td><i class="st">06</i>A processor list: kind, input, output, state, recovery time, replay behaviour, rebuild duration.</td>
 <td><i class="st">08</i>What exactly ships: one identified artifact per runnable unit, and where each one runs.</td>
-<td>“This count may drift ±2%” maps to a processor with a stated error bound. One that cites nothing is furniture.</td>
+<td>An accuracy tolerance maps to a processor with a stated error bound. One that cites nothing is furniture.</td>
 <td class="v"><b>teob-ts</b> <span class="tag t-live">public</span><br/>Every behaviour is a processor, replayable by construction — the rebuild path the model demands.</td>
 </tr>
 <tr>
@@ -290,7 +276,7 @@ The description that specified it is also the acceptance test — read forward, 
 <td><i class="st">01</i>Every view a client reads, with a freshness bound. <i class="st">02</i>How much data accumulates.</td>
 <td><i class="st">03</i>Truth or projection, with a consistency class. <i class="st">04</i>A store chosen for the access pattern, with a reason and a sizing table.</td>
 <td><i class="st">07</i>Stated recovery objectives. <i class="st">08</i>A placement map: which data classes may live in each region.</td>
-<td>“We lose nothing if a machine dies” maps to a replication mode — and a store keeping several promises shows in the count.</td>
+<td>A durability promise maps to a replication mode — and a store keeping several promises shows in the count.</td>
 <td class="v"><b>teob-ts</b> — the log is the truth store; each projection is a derived store with a stated staleness bound.</td>
 </tr>
 <tr class="lay">
@@ -320,7 +306,7 @@ Rows are the four primitives, where the two axes cross. [Mint columns]{.h} are t
 ## The model: ten steps in four phases.
 
 ::: body
-It covers any system that holds state and answers to somebody: a marketplace, a ledger, a charging network, a feed, an internal approvals tool. The ten steps organise the decision record. Discovery may iterate; the final record shows how client promises, retained inputs and arithmetic support each mechanism, together with its evidence and unresolved obligations.
+It covers any system that holds state and answers to somebody; the primitives describe roles, not a genre of system. The ten steps organise the decision record. Discovery may iterate; the final record shows how client promises, retained inputs and arithmetic support each mechanism, together with its evidence and unresolved obligations.
 :::
 
 ::: phases
@@ -374,7 +360,7 @@ Most system-design material stops at boxes, arrows and a datastore. The method d
       a client tolerance with a measurement attached, and some promises have no acceptable failure rate at all.</li>
 <li><strong>Operations</strong> — hosting posture, contracts already signed, who is genuinely awake at
       three in the morning, and the cost envelope. Cost shapes a store as firmly as data volume does.</li>
-<li><strong>Delivery</strong> — source access and coordination determine repository layout. Deployed consumers, old mobile apps and retained messages determine compatibility and deprecation windows. A shared commit does not make deployment atomic.</li>
+<li><strong>Delivery</strong> — source access and coordination determine repository layout. Deployed consumers and retained messages determine compatibility and deprecation windows. A shared commit does not make deployment atomic.</li>
 <li><strong>Codebase lifecycle</strong> — spike, one-off product, prototype becoming a platform, platform.
       It shapes repo topology and runtime granularity before a line is written.</li>
 </ul>
@@ -382,11 +368,7 @@ Most system-design material stops at boxes, arrows and a datastore. The method d
 ### The stress pass {style="margin-top:40px;font-size:17px"}
 
 ::: body
-Elicitation can miss a workflow, such as refunds after a show is cancelled. So at steps 01, 07 and 10 product and engineering list surprises together — no probabilities, nothing too unlikely to say out loud — and watch what the design does with each one. The ones it does not absorb become **new requirements, findings, or options recorded for later**.
-:::
-
-::: body
-LLM reviews of the constructed ticket-booking case found missing reversal and hold-abuse paths. Prompt contamination limited the earlier runs; an isolated run missed the registered seat-map diagnosis. The [evidence note](evidence/stress-demonstration.html) records these limits. This demonstrates useful review findings, not exclusive discovery or a measured year saved.
+Elicitation can miss a need nobody thought to state. So at steps 01, 07 and 10 product and engineering list surprises together — no probabilities, nothing too unlikely to say out loud — and watch what the design does with each one. The ones it does not absorb become **new requirements, findings, or options recorded for later**.
 :::
 :::
 :::
@@ -424,9 +406,8 @@ Every mechanism is typed and every figure is quantified, so the description is a
 :::
 
 <ul class="ticks v">
-<li><strong>The model constrains the generation.</strong> An agent implementing against “a derived store,
-      60 s staleness bound, ordering per account, ±2% accuracy” has far less room to invent than one
-      implementing against a prose ticket.</li>
+<li><strong>The model constrains the generation.</strong> An agent implementing against typed roles with
+      quantified bounds has far less room to invent than one implementing against a prose ticket.</li>
 <li><strong>The model grades the result.</strong> Every mechanism it produced must cite a requirement, every
       requirement must map to a mechanism, and no mechanism may quietly carry three. Those three checks are mechanical.</li>
 <li><strong>Provenance survives the machine.</strong> Every figure carries <em>measured</em>, <em>contractual</em>
@@ -437,6 +418,79 @@ Every mechanism is typed and every figure is quantified, so the description is a
 ::: body
 **Status.** The horizontal axis is complete and published: the method, the book, eight derivations, and two agent skills that run against a system you already have. On the vertical axis, <span class="mono" style="color:var(--dim)">teob-ts</span> and the hosting layer are public today; the rest of the set and the generation path are being built.
 :::
+:::
+:::
+
+::: section {#examples}
+::: wrap
+::: eyebrow
+examples
+:::
+
+## Examples.
+
+::: body
+The sections above state the method without cases. The cases are here, and in the worked examples at the end of this section.
+:::
+
+### A design, said two ways {style="margin-top:40px;font-size:17px"}
+
+::: two
+::: card {.q}
+### What only one half can weigh
+
+“We'll use a log for ingestion, a key-value store for reads, a cache in front, split into services.” Technologies appear before any number exists. Nobody on the funding side of the table can tell whether it is right, so nobody argues.
+:::
+
+::: card {.q}
+### What both halves can weigh
+
+“Partner clients burst [50×]{.num} nightly and tolerate minutes of staleness; end users need [p99 100 ms]{.num} and must see their own orders immediately. So: two client classes, two paths, one truth store, one derived view, and a queue that exists to absorb the burst — remove the burst and the queue goes with it.”
+:::
+:::
+
+### The six attributes, filled in {style="margin-top:40px;font-size:17px"}
+
+::: tw
+| Attribute | What the business says | What the mechanism declares |
+|---|---|---|
+| {.mono} freshness | “this screen may be **60 s** out of date” | a derived store with a **staleness bound** and a monitor on it |
+| {.mono} ordering | “never out of order **within one account**” | a channel whose **ordering key** is the account id |
+| {.mono} accuracy | “this count may drift **±2%**” | a processor with a stated **error bound** inside it |
+| {.mono} latency | “**99 in 100** under a fifth of a second” | a budget **sliced across the hops** that serve it |
+| {.mono} durability | “we lose **nothing** if a machine dies” | a store's **replication mode** and its data-loss window |
+| {.mono} invariant | “a campaign **never** spends past its daily budget, even at peak” | a budget held in **escrowed slices**: it may stop one slice short, never run over |
+
+{cols="26% 37%"}
+:::
+
+### One product, several roles {style="margin-top:40px;font-size:17px"}
+
+::: body
+One Kafka is a producer channel, a store with a retention window, and one consumer channel per reader: three primitives, three sets of properties, three owners — one broker. In the same way “Postgres” is an answer, and “a store that holds these entities, survives this failure, and is read this many times a second” is the role it is asked to play.
+:::
+
+### The stress pass, run on ticket booking {style="margin-top:40px;font-size:17px"}
+
+::: body
+Elicitation can miss a workflow such as refunds after a show is cancelled.
+:::
+
+::: body
+LLM reviews of the constructed ticket-booking case found missing reversal and hold-abuse paths. Prompt contamination limited the earlier runs; an isolated run missed the registered seat-map diagnosis. The [evidence note](evidence/stress-demonstration.html) records these limits. This demonstrates useful review findings, not exclusive discovery or a measured year saved.
+:::
+
+### Worked in full {style="margin-top:40px;font-size:17px"}
+
+<ul class="ticks">
+<li><strong><a href="worked-example.html">Ticket booking</a></strong> — through all ten steps, run again when a
+      business count refuses to stay at zero, then stress-tested and amended once more.</li>
+<li><strong><a href="book/B-a-read-heavy-feed.html">A read-heavy feed</a></strong> and
+      <strong><a href="book/C-an-internal-service.html">an internal service</a></strong> — the book's two other
+      systems worked end to end.</li>
+<li><strong><a href="derivations/index.html">Eight derivations</a></strong> — each device of the method illustrated
+      on selected systems, with its assumptions and source-verification limits.</li>
+</ul>
 :::
 :::
 

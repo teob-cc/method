@@ -14,7 +14,7 @@ meta:
   - "og:image": "https://teob.cc/method/og.png"
   - "og:image:width": "2400"
   - "og:image:height": "1260"
-  - "og:image:alt": "The end of [human-coded] backend — the Outside-In Method: harmoniously melting AI, product and engineering together into a holistic, disciplined method. Below, the three-part contract: the business supplies the operating envelope, both sign the tolerances, engineering owns the graph."
+  - "og:image:alt": "The end of [human-coded] backend — the Outside-In Method: a system design method shared by AI, product and engineering. Below, the three-part contract: the business supplies the operating envelope, both sign the tolerances, engineering owns the graph."
   - "twitter:card": "summary_large_image"
   - "twitter:title": "The half of the design that is yours"
   - "twitter:description": "For whoever owns what the system is for: the envelope you supply, the eight commitments you sign, the decisions engineering must not make for you, and one table filled in."
@@ -22,7 +22,7 @@ meta:
 ---
 
 ::: toc
-[← The Outside-In Method](index.html) · 01 [What is yours](#yours) · 02 [What is not theirs](#theirs) · 03 [One table](#table) · 04 [At the review](#review) · 05 [What it costs](#cost)
+[← The Outside-In Method](index.html) · 01 [What is yours](#yours) · 02 [What is not theirs](#theirs) · 03 [An example](#table) · 04 [At the review](#review) · 05 [What it costs](#cost)
 :::
 
 ::: mod {#yours tab="01 · YOURS"}
@@ -37,12 +37,12 @@ The method sorts everything a design produces into three piles: what the busines
 Engineering cannot invent these and should not guess them. They arrive from outside the system exactly as a customer's expectations do, and they constrain the design just as hard:
 
 - **What the team can run well at three in the morning** — not what it can spell.
-- **Where it may be hosted** — your cloud, your own building, one particular country.
+- **Where it may be hosted** — a constraint, not a preference.
 - **What you already pay for.** A contract already signed changes which option is cheapest, and so which one is correct.
-- **The cost ceiling, with a unit** — per request, per customer or per month — and beside it the loss lines: what one broken promise costs you, as a refund, a credit, or an hour of paying customers on a degraded service.
+- **The cost ceiling, with a unit** — per request, per customer or per month — and beside it the loss lines: what one broken promise costs you.
 - **How many teams there are, and who owns what.**
 - **How long this is meant to live** — an experiment, a one-off product, or something expected to become a platform.
-- **Who cannot be made to upgrade** — partners, old mobile apps on old phones.
+- **Who cannot be made to upgrade** — the consumers whose upgrades you do not control.
 - **What can be bought this quarter, and where the law says the data lives.**
 - **Where the computing power comes from**, if there is a model anywhere in the system.
 
@@ -50,16 +50,16 @@ Arriving late is what makes these expensive. A choice that is priced after it wa
 
 ### The eight commitments — signed by both
 
-| Commitment | What it sounds like |
+| Commitment | What it states |
 |---|---|
-| **Who the clients are**, and how much each may ask for | “Buyers and venue partners — and the partners send the contracted volume, no more” |
-| **What each is promised**, and under which conditions | “99 in 100 under a fifth of a second — on an ordinary day *and* during a sale” |
-| **What each still gets on a bad day** | Slower · less · out of date but marked as such · “we will tell you when it is done” · “not available”, said plainly. Never a wrong answer |
+| **Who the clients are**, and how much each may ask for | Client classes, each with a quota |
+| **What each is promised**, and under which conditions | A number per promise, and the conditions it holds under: normal load, peak, a degraded dependency |
+| **What each still gets on a bad day** | One of five outcomes: slower · less · out of date but marked · pending and signalled · absent and signalled. A wrong answer is never one of them |
 | **What must never happen at all** | A count whose target is zero, not small |
-| **Who is served first** when there is not enough to go round | “Buyers before partners” |
-| **What a request costs**, against the ceiling | “At most twenty cents a booking, all in” |
-| **How long data is kept**, and how it is erased on request | “Contact details go when the customer asks” |
-| **The service levels you will publish** | The promises above, with a measurement attached |
+| **Who is served first** when there is not enough to go round | An order of client classes, given in advance |
+| **What a request costs**, against the ceiling | A cost per unit, set against the cost envelope |
+| **How long data is kept**, and how it is erased on request | A retention period and an erasure commitment per kind of data |
+| **The service levels you will publish** | The promises above, each with a measurement attached |
 
 {cols="42%"}
 
@@ -81,7 +81,7 @@ It reads like an implementation detail, and it is a commercial decision in a tec
 
 ### What a customer gets on a bad day
 
-The client is the only party who can make that promise, and in the room you are the client's voice. Engineering works out what delivering it costs — it does not get to renegotiate it. Every one of those outcomes has a business price, too: dropping personalisation costs conversion, serving stale inventory costs oversells. The ordering belongs to the people who own the metric.
+The client is the only party who can make that promise, and in the room you are the client's voice. Engineering works out what delivering it costs — it does not get to renegotiate it. Every one of those outcomes has a business price, and the ordering belongs to the people who own the metric.
 
 ### Lowering a promise because money got tight
 
@@ -89,19 +89,19 @@ Promises to clients do not move because you got poorer. When the budget and the 
 
 ### Tightening a promise without the bill
 
-Moving “this screen may be sixty seconds out of date” to five seconds is not a technical adjustment. It is a new commitment with a new bill, and the person who pays should hear about it before it ships rather than in the invoice. A change to anything you signed is void until it is signed again.
+Tightening a promise is not a technical adjustment. It is a new commitment with a new bill, and the person who pays should hear about it before it ships rather than in the invoice. A change to anything you signed is void until it is signed again.
 
 ### Filling in a number nobody gave
 
 Every figure in the design carries one of three labels: *measured*, *contractual* or *assumed*. An assumed figure is allowed — it goes on a risk list, next to the decision that rests on it. A figure with no label is not. If you find a number in the design that you never gave, ask which of the three it is.
 
 ::: verdict
-**The rule runs the other way as well.** Store families, node counts, the wiring between components: the business half can neither evaluate these nor be usefully asked to, and sending them across the table is how a review becomes theatre. If you are asked to approve a database, you are entitled to answer with a question — *which of my promises does it keep?*
+**The rule runs the other way as well.** Store families, node counts, the wiring between components: the business half can neither evaluate these nor be usefully asked to, and sending them across the table is how a review becomes theatre. If you are asked to approve a technology choice, you are entitled to answer with a question — *which of my promises does it keep?*
 :::
 :::
 
-::: mod {#table tab="03 · ONE TABLE"}
-## What it looks like filled in
+::: mod {#table tab="03 · EXAMPLE"}
+## An example: ticket booking
 
 ::: lede
 A ticket-booking service, taken from the method's worked example. It is a constructed case: the figures illustrate decisions, they are not production measurements. How often each bad day happens, and what it costs, is labelled *assumed* throughout.
@@ -117,7 +117,7 @@ A ticket-booking service, taken from the method's worked example. It is a constr
 {cols="17% 30% 30%"}
 
 ::: p {style="margin-top:12px"}
-Under the table sit the envelope — at most [€0.20]{.num} a booking, all in · one team, one rota · a one-off product, not a platform, until a second market says otherwise — and one count that must stay at zero: **seats shown as available and refused at checkout**.
+Under the table sit the rest of the commitments: buyers are served before partners · contact details are erased when the customer asks · at most [€0.20]{.num} a booking, all in. The envelope adds one team, one rota, and a one-off product — not a platform, until a second market says otherwise. And one count must stay at zero: **seats shown as available and refused at checkout**.
 :::
 
 ### The count that would not go to zero {style="margin-top:18px"}
