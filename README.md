@@ -14,6 +14,7 @@ Published by Lambda House under the [MIT licence](LICENSE).
 | `book/` | **The book**: `book.yaml`, `index.md`, `chapters/*.md`, `figures/*.svg`, `figures/prompts/` (image-model prompts, working material) |
 | `foreword/` | **The foreword**, `foreword.html` |
 | `worked-example/` | **Worked example A**, ticket booking, `worked-example.html`, with its figure |
+| `entrances/` | **The reader entrances**: `product.md` for whoever owns the outcome (`for-product.html`) and `operations.md` for whoever runs the system (`for-operations.html`). Short projections of the specification for one reader each; the landing's "four ways in" points at them |
 | `derivations/` | **The eight derivations** and their index, `derivations/*.html`; `derivations.yaml` gives the order |
 | `evidence/` | The evidence note on the stress demonstration |
 | `landing/` | **The landing**, `/method/`, in teob.cc's dark tokens |
@@ -42,7 +43,7 @@ A mistake in a source stops the build with the file and what is wrong.
 ## Versions, stamps and releases
 
 Every piece carries its own stamp in its front matter (the specification's `version` and `stamp` in `spec/spec.yaml`;
-the book's in `book/book.yaml`; the foreword's, the worked example's and each derivation's in their `stamp`; the evidence note's in its first line). Bump the
+the book's in `book/book.yaml`; the foreword's, the worked example's, each entrance's and each derivation's in their `stamp`; the evidence note's in its first line). Bump the
 stamp of what changed, and the "applies V4.x" lines of the pieces that track it.
 
 A release is made by hand: push a git tag of the form `2026.10.30` (a date, no `v`), then dispatch the `Release`
