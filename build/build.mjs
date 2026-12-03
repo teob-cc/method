@@ -3,6 +3,7 @@
 //   method.html and steps/        the specification, from spec/
 //   foreword.html                 from foreword/
 //   worked-example.html           from worked-example/
+//   for-product.html, for-operations.html   the reader entrances, from entrances/
 //   derivations/                  from derivations/
 //   evidence/                     from evidence/
 //   book/                         from book/
@@ -25,6 +26,8 @@ export function renderSite() {
     ...renderStepPages(spec),
     renderCompanion(join(ROOT, 'foreword', 'foreword.md'), 'foreword.html'),
     renderCompanion(join(ROOT, 'worked-example', 'worked-example.md'), 'worked-example.html'),
+    renderCompanion(join(ROOT, 'entrances', 'product.md'), 'for-product.html'),
+    renderCompanion(join(ROOT, 'entrances', 'operations.md'), 'for-operations.html'),
     ...renderDerivations(),
     renderEvidence(),
     ...renderBook(),

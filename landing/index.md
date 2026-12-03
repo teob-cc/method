@@ -28,7 +28,7 @@ the outside-in method · free & open
 :::
 
 ::: eyebrow
-Content revision V4.14 · 2026-10-30
+Content revision V4.14 · entrances 2026-12-03
 :::
 
 # The end of [*[*human-coded*]*]{.hc} backend
@@ -73,6 +73,42 @@ When an agent writes the code, the code stops being the hard part. The hard part
 **One description of a stateful system that product and engineering can both hold, argue about, and build from.**<br> four primitives · ten steps · two arithmetic passes · one stress pass · one rule, checked in three directions
 :::
 :::
+:::
+
+::: section {#enter}
+<div class="wrap">
+<p class="eyebrow">four ways in</p>
+<h2>Four readers, four ways in.</h2>
+<p class="body">The page below explains the whole idea in one pass, and it is dense. If you would rather start from your own desk, take the door with your name on it.</p>
+<div class="four">
+<a class="card" href="for-product.html">
+<h3>I own what the system is for</h3>
+<p>The tolerances, what customers get on a bad day, who is served first when there is not enough to go
+        round, and the cost per request. No technology is named in any of them, and half of that page is
+        yours to sign.</p>
+<span class="go">The half that is yours →</span>
+</a>
+<a class="card" href="worked-example.html">
+<h3>I design or review systems</h3>
+<p>Four primitives, the arithmetic before any technology is named, and the trace. Ticket booking goes
+        through all ten steps, is run again when a business count refuses to stay at zero, and is then
+        stress-tested.</p>
+<span class="go">The worked example →</span>
+</a>
+<a class="card" href="for-operations.html">
+<h3>I run systems</h3>
+<p>What each client is still handed when a dependency is down, which rung of the degradation ladder
+        should have fired, what is watched, and who is woken for it.</p>
+<span class="go">Whose phone rings →</span>
+</a>
+<a class="card" href="#agent">
+<h3>I work with a coding agent</h3>
+<p>Two skills that run against a codebase, a design document or a diagram you already have. One audits
+        what exists, the other derives what doesn't yet, and neither invents a number.</p>
+<span class="go">Install the skills →</span>
+</a>
+</div>
+</div>
 :::
 
 ::: section {#model}
@@ -591,7 +627,11 @@ If you build the system: open your last architecture diagram, pick any box, and 
 :::
 
 ::: lede {style="margin-top:14px"}
-If you own what the system is for: ask to see the middle column — the tolerances, what customers get on a bad day, who is served first when there is not enough to go round, and the cost per request. That page is written in your language on purpose, **because half of it is yours to sign**.
+If you own what the system is for: ask to see the middle column — the tolerances, what customers get on a bad day, who is served first when there is not enough to go round, and the cost per request. That page is written in your language on purpose, **because half of it is yours to sign** — [which half](for-product.html) is a page of its own.
+:::
+
+::: lede {style="margin-top:14px"}
+If you run the system: take the last page that woke you, and ask which client it named. One that cannot name a client is a ticket — and [the rest of that conversation](for-operations.html) starts there.
 :::
 
 ::: cta
