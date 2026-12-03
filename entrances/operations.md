@@ -3,7 +3,7 @@ kind: "companion"
 css: "foreword"
 title: "Whose phone rings, and for which promise"
 stamp: "FOR WHOEVER CARRIES THE PAGER · V1.0 · 2026-12-03 · COMPANION TO THE OUTSIDE-IN METHOD V4.14"
-subtitle: "**A page that cannot name the client it is defending is a ticket.** In this method the operations plan is not written at the end by whoever is left in the room — it is read off promises made at the start. So one page can say which client is being hurt, which promise to them is broken, which rung of the ladder should have been reached by now, and whose phone rings. This is the way in for the person who runs the system."
+subtitle: "**A page that cannot name the client it is defending is a ticket.** In this method the operations plan is not written at the end — it is read off promises made at the start. So one page can say which client is being hurt, which promise to them is broken, which rung of the ladder should have been reached by now, and whose phone rings. This is the way in for the person who runs the system."
 html_title: "Whose Phone Rings, and for Which Promise · Outside-In"
 meta:
   - "og:type": "website"
@@ -26,7 +26,7 @@ meta:
 :::
 
 ::: mod {#page tab="01 · THE PAGE"}
-## Three questions at three in the morning
+## Three questions during an incident
 
 ::: lede
 Which client is being hurt? Which promise to them is broken? And which rung of the ladder should we be standing on by now? The method puts those three answers on one page — and it gets them there by never inventing operations at the end.
@@ -54,7 +54,7 @@ Almost nothing in the operations step is invented in the operations step. Every 
 **If nothing upstream demanded it, it is not an SLO — it is a dashboard.** A metric that cannot name the step that demanded it is measuring what was easy.
 :::
 
-### You are an input, not an afterthought {style="margin-top:18px"}
+### Operating capability is an input {style="margin-top:18px"}
 
 The first step records the supply side next to the demand side, and its first line is yours: what this team can run well at 3 a.m., not what it can spell — skills, on-call depth, the existing fleet. That line constrains the choice of store before any store is chosen. A store nobody can debug under load is a liability priced as an asset.
 :::

@@ -72,7 +72,7 @@ Each one is a commitment or a bill. And every one of them can be said without na
 ## Five decisions engineering must not make for you
 
 ::: lede
-None of these looks like a business decision when it turns up. Each one arrives dressed as a technical detail — usually late, usually in the middle of something else.
+None of these looks like a business decision when it turns up. Each one looks like a technical detail.
 :::
 
 ### Who is dropped first
@@ -104,7 +104,7 @@ Every figure in the design carries one of three labels: *measured*, *contractual
 ## What it looks like filled in
 
 ::: lede
-A ticket-booking service, taken from the method's worked example. It is a constructed case: the figures illustrate decisions, they are not production measurements. How often each bad day happens, and what it costs, is labelled *assumed* throughout — which is part of the lesson, not an apology for it.
+A ticket-booking service, taken from the method's worked example. It is a constructed case: the figures illustrate decisions, they are not production measurements. How often each bad day happens, and what it costs, is labelled *assumed* throughout.
 :::
 
 | Client | Promised | On a bad day, they accept | How often · at what cost to them |
@@ -170,7 +170,7 @@ Time at the start, and one discipline for as long as the system lives.
 
 ### The time
 
-The specification's own estimate is that the ten steps, run at full depth for a design document, eat an afternoon. Your part is in three places. The first step, where the clients, their promises and the envelope are written down. The stress pass, which is done together: product and engineering in the same room, listing what the world might do next — no probabilities, nothing too unlikely to say out loud. And the signature on the table. I have no measured figure for your share of the afternoon, and I am not going to invent one.
+The specification's own estimate is that the ten steps, run at full depth for a design document, eat an afternoon. Your part is in three places. The first step, where the clients, their promises and the envelope are written down. The stress pass, which is done together: product and engineering in the same room, listing what the world might do next — no probabilities, nothing too unlikely to say out loud. And the signature on the table. I have no measured figure for your share of it.
 
 ### The discipline
 
