@@ -14,7 +14,7 @@ permissions:
   contents: write
 jobs:
   release:
-    runs-on: [self-hosted, test-public]
+    runs-on: [self-hosted, teob-cc-public]
     env:
       TAG: ${{ inputs.tag }}
     steps:
