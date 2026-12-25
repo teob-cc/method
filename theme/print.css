@@ -35,6 +35,8 @@ p.bigline{font-size:19px}
 table{font-size:12px;min-width:0}
 th{font-size:10.5px}
 caption,figcaption{font-size:9.5px;max-width:none}
+/* at full width the right border falls on the edge of the print area and is cut off */
+figure{padding-right:1px}
 .owes{margin-top:34px;font-size:9.5px}
 
 /* ---------- cover ---------- */
