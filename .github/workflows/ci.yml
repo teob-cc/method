@@ -16,6 +16,10 @@ jobs:
       # builds dist/, checks links, anchors, tag balance and SVG text widths, and that the skills' generated
       # reference matches the specification's step sources
       - run: npm test
+      # the book's PDF, and that nothing a release needs is missing
+      - uses: ./.github/actions/chrome
+      - run: npm run pdf
+      - run: npm run check -- --release
       - uses: actions/upload-artifact@v4
         with:
           name: dist
