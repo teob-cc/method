@@ -37,6 +37,7 @@
     letter-spacing:.005em;max-width:20ch}
   .standfirst{font-size:19px;line-height:1.52;color:var(--ink2);margin-top:16px;max-width:62ch}
   .standfirst b{color:var(--ink);font-weight:600}
+  .files{font-family:var(--mono);font-size:13px;color:var(--ink2);margin-top:16px}
 
   /* ---------- headings ---------- */
   h2{font-family:var(--disp);font-weight:700;font-size:24px;line-height:1.16;letter-spacing:.005em;

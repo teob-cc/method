@@ -1,0 +1,21 @@
+# The browser that prints the book's PDF: a pinned Chrome for Testing headless shell, with the system libraries it
+# needs and one fallback font for the few characters outside the vendored latin subsets (≈ → Σ ≤ ≠).
+name: Chrome
+description: Installs a pinned headless Chrome and exports CHROME
+inputs:
+  version:
+    description: A Chrome for Testing version
+    default: 159.0.8154.112
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        npx --yes @puppeteer/browsers@3.3.3 install "chrome-headless-shell@${{ inputs.version }}" --path "$RUNNER_TEMP/chrome"
+        chrome="$(find "$RUNNER_TEMP/chrome" -name chrome-headless-shell -type f | head -1)"
+        sudo apt-get update -qq
+        sudo apt-get install -y -qq --no-install-recommends fonts-dejavu-core libnss3 libnspr4 libdbus-1-3 \
+          libatk1.0-0 libatk-bridge2.0-0 libatspi2.0-0 libxcomposite1 libxdamage1 libxext6 libxfixes3 libxrandr2 \
+          libgbm1 libxkbcommon0 libasound2t64 || sudo apt-get install -y -qq --no-install-recommends libasound2
+        "$chrome" --version
+        echo "CHROME=$chrome" >> "$GITHUB_ENV"

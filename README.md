@@ -19,10 +19,10 @@ Published by Lambda House under the [MIT licence](LICENSE).
 | `evidence/` | The evidence note on the stress demonstration |
 | `landing/` | **The landing**, `/method/`, in teob.cc's dark tokens |
 | `theme/` | One stylesheet per page kind (`spec.css`, also the worked example; `derivation.css`; `foreword.css`; `book.css`; `landing.css`; `evidence.css`), the page templates, and the vendored fonts (IBM Plex, Inter, JetBrains Mono: latin subsets, SIL OFL) |
-| `og/` | The social cards: HTML sources, the rendered PNGs, `render.sh` |
+| `og/` | The social cards: HTML sources, the rendered PNGs, `render.sh`; and the EPUB's cover, `cover-book.png` |
 | `plugins/outside-in/` | **The agent skills** `derive` and `review`; `skills/derive/references/ten-steps.md` is generated from `spec/steps/` |
 | `article/` | The Medium article package: `article.md`, its figures, the publish checklist, and the draft with its production notes |
-| `build/` | The build (`build.mjs`), the dev server (`serve.mjs`), the checks (`check.mjs`), the skills generator (`skills.mjs`) |
+| `build/` | The build (`build.mjs`), the book's PDF (`pdf.mjs`), the dev server (`serve.mjs`), the checks (`check.mjs`), the skills generator (`skills.mjs`) |
 | `tools/migration/` | How these sources were produced from the HTML pages of teob's `website/` on 2026-10-30, and the comparison that proved the move lossless. A record, not part of the build |
 | `HISTORY.md` | The corpus's working index up to the move, as it stood |
 | `dist/` | Build output, not in git |
@@ -33,12 +33,28 @@ Published by Lambda House under the [MIT licence](LICENSE).
 npm ci
 npm run dev        # http://localhost:5174/method/ — rebuilds on every save
 npm run build      # dist/
+npm run pdf        # the book as a PDF, into dist/book/ (needs Chrome; run it after a build)
 npm run check      # links and anchors resolve, tags balance, SVG text fits (estimate)
 npm run skills     # regenerate the skills' ten-steps.md from the specification
 npm test           # build + check + the generated reference is up to date (what CI runs)
 ```
 
 A mistake in a source stops the build with the file and what is wrong.
+
+## The book as one file
+
+`book/systems-from-the-outside-in.epub` and `.pdf` sit beside the book's pages, and its contents page links to both.
+They are made from the same sources (`build/lib/editions.mjs`): the introduction and the chapters, without worked
+example A, which lives outside the book. Links between chapters stay inside the file; every other link becomes a
+teob.cc address.
+
+- **The EPUB** is part of every build. Its look is `theme/epub.css`. After changing how it is made, run
+  [epubcheck](https://github.com/w3c/epubcheck) on it; CI does not.
+- **The PDF** is printed by headless Chrome (`npm run pdf`, `CHROME=/path/to/chrome` if it is not found). Its look is
+  `theme/print.css` on top of `book.css`. A build empties `dist/`, the PDF included. `npm run check` only warns when
+  the PDF is missing; CI and the release run it with `--release`, which fails.
+- **The cover** is the PDF's first page. `npm run cover` renders it to `og/cover-book.png` for the EPUB; run it again
+  when the title or the parts change.
 
 ## Versions, stamps and releases
 
