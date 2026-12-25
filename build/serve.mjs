@@ -9,7 +9,7 @@ import { ROOT } from './lib/util.mjs'
 
 const OUT = join(ROOT, 'dist')
 const PORT = Number(process.env.PORT ?? 5174)
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.txt': 'text/plain', '': 'text/plain' }
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.txt': 'text/plain', '.pdf': 'application/pdf', '.epub': 'application/epub+zip', '': 'text/plain' }
 
 function rebuild() {
   try {

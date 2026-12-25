@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 // Checks the built site in dist/: every local link and anchor resolves, every page's tags balance, and no SVG
 // text is wider than the room its viewBox gives it (an estimate: characters × font-size × 0.6).
+// The book's PDF needs a browser to make, so a dist without it gets a warning; with --release that is a problem.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
+import { EDITION } from './lib/book.mjs'
 import { ROOT } from './lib/util.mjs'
 
 const OUT = resolve(process.argv.includes('--dir') ? process.argv[process.argv.indexOf('--dir') + 1] : join(ROOT, 'dist'))
@@ -18,6 +20,8 @@ const pages = []
 const ids = new Map(pages.map((p) => [p, new Set([...readFileSync(p, 'utf8').matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))]))
 const problems = []
 const warnings = []
+const pdf = join(OUT, 'book', `${EDITION}.pdf`)
+if (!existsSync(pdf)) (process.argv.includes('--release') ? problems : warnings).push(`book/${EDITION}.pdf is not built (npm run pdf)`)
 const decode = (t) => t.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&(amp|lt|gt|nbsp);/g, (_, e) => ({ amp: '&', lt: '<', gt: '>', nbsp: ' ' })[e])
 const VOID = new Set(['meta', 'link', 'br', 'img', 'hr', 'input', 'col', 'wbr', 'source', 'path', 'rect', 'line', 'circle', 'polyline', 'polygon', 'use', 'stop', 'ellipse'])
 
@@ -35,6 +39,7 @@ for (const page of pages) {
       if (!target.startsWith(OUT)) { problems.push(`${rel}: link leaves the site: ${href}`); continue }
       if (existsSync(target) && statSync(target).isDirectory()) target = join(target, 'index.html')
       if (!existsSync(target) && existsSync(target + '.html')) target += '.html'
+      if (target === pdf) continue   // reported once, above
       if (!existsSync(target)) { problems.push(`${rel}: broken link ${href}`); continue }
     }
     if (anchor && target.endsWith('.html') && !ids.get(target)?.has(anchor)) problems.push(`${rel}: no anchor #${anchor} in ${relative(OUT, target)}`)

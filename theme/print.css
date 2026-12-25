@@ -1,0 +1,62 @@
+/* The book as one A4 document, on top of book.css: build/pdf.mjs prints it. The running heads are added by
+   build/lib/editions.mjs, one @page per section. */
+@page{
+  size:A4;margin:21mm 17mm 20mm;
+  @top-left{font:500 7pt 'IBM Plex Mono';color:#6C7780;vertical-align:bottom;padding-bottom:5mm}
+  @top-right{font:500 7pt 'IBM Plex Mono';color:#6C7780;vertical-align:bottom;padding-bottom:5mm}
+  @bottom-center{content:counter(page);font:500 8pt 'IBM Plex Mono';color:#4A5560}
+}
+@page cover{margin:0;@bottom-center{content:none}}
+@page contents{@top-left{content:none}}
+
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:#fff;font-size:14.4px;line-height:1.55;orphans:3;widows:3}
+p,ul,ol{max-width:none}
+.sheet,.contents{break-before:page}
+
+.opener{margin-bottom:22px}
+h1{font-size:38px;max-width:none}
+h2{font-size:21px;margin-top:32px;max-width:none}
+h3{font-size:15px}
+/* a heading keeps its bar and the text it opens; a box keeps its label (::before) with its first lines */
+h1,h2,h3,h4{break-after:avoid;break-inside:avoid}
+.primer::before,.example::before,.thread::before{break-after:avoid;break-inside:avoid}
+.standfirst{font-size:16.5px;max-width:none}
+.lead{font-size:15.5px}
+.primer p,.primer li,.example p,.example li,.thread p,.thread li,.warn p,.aside{font-size:13.6px;max-width:none}
+.card p{font-size:13.4px}
+.rule p{font-size:17px;max-width:none}
+.rule p+p{font-size:13.6px;max-width:none}
+p.bigline{font-size:19px}
+/* a box longer than a third of a page may break: keeping it whole leaves the page before it empty */
+.primer,.example,.thread{break-inside:auto;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.warn,.rule,figure,tr,li,.card,.owes{break-inside:avoid}
+.tw{overflow:visible;break-inside:auto}
+table{font-size:12px;min-width:0}
+th{font-size:10.5px}
+caption,figcaption{font-size:9.5px;max-width:none}
+.owes{margin-top:34px;font-size:9.5px}
+
+/* ---------- cover ---------- */
+.cover{page:cover;width:210mm;height:296.5mm;padding:30mm 22mm 24mm;background:#EFF2F1;display:flex;
+  flex-direction:column;overflow:hidden}
+.cover .name{font-family:var(--disp);font-weight:700;font-size:80px;line-height:1.02;margin-top:16mm;max-width:9ch}
+.cover ul{list-style:none;margin-top:auto;border-top:2px solid var(--ink);padding-top:6mm;
+  font-family:var(--sans);font-size:17px;font-weight:500}
+.cover li{padding:4px 0}
+.cover li span{display:inline-block;width:34mm;font-family:var(--mono);font-size:12px;letter-spacing:.17em;
+  text-transform:uppercase;color:var(--rate)}
+.cover .at{margin-top:9mm;border-top:1px solid var(--line);padding-top:4mm;font-family:var(--mono);font-size:13px;
+  color:var(--ink3)}
+
+/* ---------- contents ---------- */
+.contents{page:contents}
+.contents h1{margin-bottom:20px}
+.contents h2{font-size:14px;color:var(--blue);margin:20px 0 4px}
+.contents h2::before{display:none}
+.contents ol{list-style:none}
+.contents a{display:flex;color:var(--ink);text-decoration:none;font-family:var(--sans);font-size:14px;
+  border-bottom:1px solid var(--line);padding:6px 0}
+.contents .t{flex:1}
+.contents .n{font-family:var(--mono);color:var(--ink2)}
+.contents .edition{margin-top:28px;font-family:var(--mono);font-size:9.5px;color:var(--ink3)}

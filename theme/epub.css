@@ -1,0 +1,44 @@
+/* The EPUB's stylesheet. Reading apps set the page, the type size and often the colours themselves, so this keeps to
+   what the text needs: the kinds of box, the figures, the tables. The colours are book.css's variables, written out by
+   build/lib/editions.mjs. */
+body{font-family:'IBM Plex Serif',Georgia,serif;line-height:1.5}
+h1,h2,h3,h4{font-family:'IBM Plex Sans Condensed',sans-serif;line-height:1.15;page-break-after:avoid;break-after:avoid}
+h1{font-size:1.9em;margin:.2em 0 .6em}
+h2{font-size:1.35em;margin:1.8em 0 .5em}
+h3{font-size:1.1em;margin:1.4em 0 .4em;color:var(--blue)}
+h4{font-size:1em;margin:0 0 .4em}
+p{margin:.7em 0}
+a{color:var(--blue)}
+.partline,.chno,.label{font-family:'IBM Plex Mono',monospace;font-size:.7em;letter-spacing:.08em;text-transform:uppercase}
+.partline{color:var(--blue);margin-bottom:1em}
+.chno{color:var(--rate);font-weight:600}
+.standfirst{font-size:1.1em}
+.num{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:.92em;color:var(--rate)}
+.code{font-family:'IBM Plex Mono',monospace;font-size:.88em}
+.rate{color:var(--rate)}
+em.term{font-style:normal;font-weight:600}
+li{margin:.35em 0}
+
+.primer,.example,.rule,.warn,.thread,.aside,.card{margin:1.4em 0;padding:.2em 0 .2em 1em;border-left:4px solid var(--line)}
+.label{font-weight:600;margin:0 0 .5em}
+.primer{border-left-color:var(--amber)} .primer .label{color:var(--amber)}
+.example{border-left-color:var(--blue)} .example .label{color:var(--blue)}
+.warn{border-left-color:var(--rate)} .warn .label{color:var(--rate)}
+.thread{border-left-color:var(--ok)} .thread .label{color:var(--ok)}
+.rule{border-left-color:var(--ink)}
+.rule p{font-weight:600} .rule .label+p{font-size:1.1em} .bigline{font-size:1.2em;font-weight:600}
+.rule .label+p+p{font-weight:400}
+
+table{width:100%;border-collapse:collapse;font-family:'IBM Plex Sans',sans-serif;font-size:.8em;line-height:1.35;margin:1.2em 0}
+th{text-align:left;vertical-align:bottom;border-bottom:2px solid var(--ink2);padding:.4em .6em .4em 0}
+td{vertical-align:top;border-bottom:1px solid var(--line);padding:.4em .6em .4em 0}
+caption{caption-side:bottom;text-align:left;font-size:.9em;padding-top:.5em}
+figure{margin:1.4em 0;page-break-inside:avoid;break-inside:avoid}
+/* the figures are drawn for a light ground; a dark reading theme would hide their lines */
+figure svg{width:100%;height:auto;background:var(--card)}
+figcaption{font-family:'IBM Plex Sans',sans-serif;font-size:.8em;margin-top:.5em}
+.owes{margin-top:2.5em;border-top:2px solid var(--ink2);padding-top:.8em;font-family:'IBM Plex Mono',monospace;font-size:.72em;line-height:1.7}
+.cover{text-align:center}
+.cover img{max-width:100%;max-height:100%}
+nav ol{list-style:none;padding-left:0}
+nav ol ol{padding-left:1.2em}

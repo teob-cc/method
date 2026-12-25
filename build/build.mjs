@@ -6,7 +6,7 @@
 //   for-product.html, for-operations.html   the reader entrances, from entrances/
 //   derivations/                  from derivations/
 //   evidence/                     from evidence/
-//   book/                         from book/
+//   book/                         from book/, with the whole book as an EPUB (the PDF needs a browser: pdf.mjs)
 //   index.html                    the landing, from landing/
 //   fonts/, og*.png, LICENSE      copied
 // A mistake in a source stops the build and names the file.
@@ -15,7 +15,8 @@ import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { BuildError } from './lib/markdown.mjs'
 import { ROOT, fontFiles } from './lib/util.mjs'
-import { renderBook } from './lib/book.mjs'
+import { EDITION, renderBook } from './lib/book.mjs'
+import { renderEpub } from './lib/editions.mjs'
 import { loadSpec, renderCompanion, renderDerivations, renderEvidence, renderSpec, renderStepPages } from './lib/pages.mjs'
 import { renderLanding } from './lib/landing.mjs'
 
@@ -44,12 +45,14 @@ const STATIC = [
 
 export function build(out) {
   const pages = renderSite()
+  const epub = renderEpub()
   rmSync(out, { recursive: true, force: true })
   for (const { name, html } of pages) {
     const path = join(out, name)
     mkdirSync(dirname(path), { recursive: true })
     writeFileSync(path, html)
   }
+  writeFileSync(join(out, 'book', `${EDITION}.epub`), epub)
   mkdirSync(join(out, 'fonts'), { recursive: true })
   for (const f of fontFiles()) cpSync(join(ROOT, 'theme', 'fonts', f), join(out, 'fonts', f))
   for (const f of ['LICENSE-IBM-Plex.txt', 'LICENSE-Inter.txt', 'LICENSE-JetBrains-Mono.txt']) cpSync(join(ROOT, 'theme', 'fonts', f), join(out, 'fonts', f))

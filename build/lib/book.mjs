@@ -6,6 +6,8 @@ import { createMarkdown, esc, fail } from './markdown.mjs'
 import { ROOT, env, fill, fontsCss, readSource, rel, yaml } from './util.mjs'
 
 const HERE = join(ROOT, 'book')
+/** The name of the book's downloadable files in book/, without the extension: EDITION.epub and EDITION.pdf. */
+export const EDITION = 'systems-from-the-outside-in'
 const theme = (name) => readFileSync(join(ROOT, 'theme', name), 'utf8')
 
 export function loadBook() {
@@ -51,21 +53,28 @@ function navLink(target, book, next) {
   return `<a${cls} href="${target.href}"><span class="lbl">${esc(lbl)}</span>${esc(target.meta.title)}</a>`
 }
 
-function renderChapter(md, { book, pieces, css, templates }, piece, index) {
+/** A chapter's own content, without the page around it. */
+export function chapterBody(md, { book }, piece) {
+  return md.render(piece.body, env(piece.file, { labels: book.labels[piece.meta.kind], owesFoot: book.labels.owes_foot }))
+}
+/** "CHAPTER 04", "WORKED B": the line above a chapter's title. */
+export const openerLabel = ({ book }, piece) => label(book.labels[piece.meta.kind].opener, piece.number)
+
+function renderChapter(md, loaded, piece, index) {
+  const { book, pieces, css, templates } = loaded
   const labels = book.labels[piece.meta.kind]
-  const e = env(piece.file, { labels, owesFoot: book.labels.owes_foot })
   return fill(
     templates.chapter,
     {
       title: esc(piece.meta.title),
       tab_label: esc(label(labels.tab, piece.number)),
-      opener_label: esc(label(labels.opener, piece.number)),
+      opener_label: esc(openerLabel(loaded, piece)),
       description: esc(piece.meta.description),
       book_title: esc(book.title),
       part: esc(piece.part.label),
       css,
       fonts_css: fontsCss('../'),
-      body: md.render(piece.body, e),
+      body: chapterBody(md, loaded, piece),
       prev: navLink(pieces[index - 1], book, false),
       next: navLink(pieces[index + 1], book, true),
     },
@@ -95,7 +104,8 @@ function renderContentsTable(md, book) {
   ].join('\n')
 }
 
-function renderContents(md, { book, css, templates }) {
+/** index.md rendered: its front matter, the standfirst, and the rest with the contents table and the stamp in place. */
+export function contentsBody(md, { book, templates }) {
   const source = readSource(join(HERE, 'index.md'))
   const e = env(source.file)
   const values = { ...book, title_upper: book.title.toUpperCase() }
@@ -109,6 +119,12 @@ function renderContents(md, { book, css, templates }) {
     if (!html.includes(marker)) fail(rel(source.file), `{{${name}}} must stand on a line of its own`)
     html = html.replace(marker, block.trimEnd() + '\n')
   }
+  return { source, standfirst: standfirst[0].trimEnd(), body: html }
+}
+
+function renderContents(md, loaded) {
+  const { book, css, templates } = loaded
+  const { source, standfirst, body } = contentsBody(md, loaded)
   return fill(
     templates.contents,
     {
@@ -118,8 +134,9 @@ function renderContents(md, { book, css, templates }) {
       social: Object.fromEntries(Object.entries(book.social).map(([k, v]) => [k, esc(v)])),
       css,
       fonts_css: fontsCss('../'),
-      standfirst: standfirst[0].trimEnd(),
-      body: html,
+      standfirst,
+      body,
+      file: EDITION,
     },
     source.file,
   )
