@@ -53,6 +53,11 @@ order: client classes with their tolerances and the degraded outcomes they
 accept, data classes, the labelled graph with its sizing, the proof that each
 promised rung is reachable, the operations plan, the trace.
 
+Where the system will be built on [teob](https://github.com/teob-cc/teob-ts), `derive` loads a **teob profile**
+(`skills/derive/references/teob-profile.md`): the method's words mapped onto teob's, and two more artifacts — a card
+per aggregate, with the command × state table of every domain case, and a card per projection. It adds no rule to the
+method.
+
 Both skills carry domain meanings from the client's language into APIs, schemas,
 component roles and observations. `derive` records preferred terms, scope, aliases,
 nearby distinctions and sources where ambiguity matters; `review` reports concrete

@@ -151,6 +151,10 @@ Produce the artifacts in order, each small enough to fit on a screen. Close with
 
 Then check for unmapped requirements, mechanisms with no recorded obligation, and shared dependencies. A trace row records the requirement, mechanism, assumptions, argument, evidence and status (declared / argued / tested / violated). A planned test is not a passing test; a zero violation counter is not a correctness proof. Count shared citations to prompt failure-mode analysis, then rank risk by consequence, exposure, uncertainty and reversibility, not the count alone.
 
+## Building on teob
+
+When the target is teob, load `references/teob-profile.md`. The derivation then also produces **one card per aggregate** (state, commands, events, replies, the command × state table of cases with every refusal, invariants, effects, lifecycle, arithmetic) and **one card per projection** (sources, key, which events it may miss, staleness bound, replay, rebuild). Where the organisation already runs teob it is supply, recorded at 01, and the cards are written from step 03 on. Where step 04 chooses it, steps 01 to 03 stay in the method's words and the cards are filled in after that choice. The profile maps the method's words onto teob's and adds no step and no rule; both arithmetic passes still run, and the hot scope they divide is one entity.
+
 ## Rules
 
 - **Do not justify a technology without the preceding constraints and arithmetic.** Discovery can iterate; the final decision record follows the steps. If the user names one first, accept it as a constraint of the organisation (that is legitimate supply-side input) and record it as such — not as a derived decision.
@@ -164,3 +168,4 @@ Then check for unmapped requirements, mechanisms with no recorded obligation, an
 | File | Load when |
 |---|---|
 | `references/ten-steps.md` | Always — the per-step procedure, asks and deliverables |
+| `references/teob-profile.md` | When the system will be built on teob — the words, the aggregate card, the projection card, the edition checks |

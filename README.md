@@ -20,7 +20,7 @@ Published by Lambda House under the [MIT licence](LICENSE).
 | `landing/` | **The landing**, `/method/`, in teob.cc's dark tokens |
 | `theme/` | One stylesheet per page kind (`spec.css`, also the worked example; `derivation.css`; `foreword.css`; `book.css`; `landing.css`; `evidence.css`), the page templates, and the vendored fonts (IBM Plex, Inter, JetBrains Mono: latin subsets, SIL OFL) |
 | `og/` | The social cards: HTML sources, the rendered PNGs, `render.sh`; and the EPUB's cover, `cover-book.png` |
-| `plugins/outside-in/` | **The agent skills** `derive` and `review`; `skills/derive/references/ten-steps.md` is generated from `spec/steps/` |
+| `plugins/outside-in/` | **The agent skills** `derive` and `review`; `skills/derive/references/ten-steps.md` is generated from `spec/steps/`, `teob-profile.md` beside it is hand-written |
 | `article/` | The Medium article package: `article.md`, its figures, the publish checklist, and the draft with its production notes |
 | `build/` | The build (`build.mjs`), the book's PDF (`pdf.mjs`), the dev server (`serve.mjs`), the checks (`check.mjs`), the skills generator (`skills.mjs`) |
 | `tools/migration/` | How these sources were produced from the HTML pages of teob's `website/` on 2026-10-30, and the comparison that proved the move lossless. A record, not part of the build |
@@ -129,7 +129,9 @@ page is made from the list, so adding a derivation is a file and a line.
 
 `plugins/outside-in/skills/derive/SKILL.md` and `skills/review/SKILL.md` are hand-written. `skills/derive/references/ten-steps.md`
 is **generated** from `spec/steps/*.md` by `npm run skills` and committed; CI fails when it is out of date. Edit the
-specification, regenerate, commit both. The former home of the skills, `teob-cc/teob-method`, points here.
+specification, regenerate, commit both. `skills/derive/references/teob-profile.md` is hand-written: what `derive`
+writes down in addition when the target is teob. It names the specification version it applies; bump that line with
+the specification's stamp. The former home of the skills, `teob-cc/teob-method`, points here.
 
 ## The move
 
